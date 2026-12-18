@@ -40,6 +40,7 @@ double Skid::getMovingSpeed()
 
     // calculate average speed of all wheels as velocity over ground
     int numWheels = 0;
+    double sum = 0.0;
 
     try
     {
@@ -53,7 +54,7 @@ double Skid::getMovingSpeed()
                 return lastMovingSpeed;
                 throw std::runtime_error("Did not get needed speed value");
               }
-            lastMovingSpeed += state.speed;
+            sum += state.speed;
             numWheels++;
         }
 
@@ -67,7 +68,7 @@ double Skid::getMovingSpeed()
                 return lastMovingSpeed;
                 throw std::runtime_error("Did not get needed speed value");
               }
-            lastMovingSpeed += state.speed;
+            sum += state.speed;
             numWheels++;
         }
     }
@@ -77,7 +78,7 @@ double Skid::getMovingSpeed()
         error(EXCEPTION);
     }
 
-    lastMovingSpeed = lastMovingSpeed / numWheels * wheelRadius;    
+    lastMovingSpeed = sum / numWheels * wheelRadius;
     actuatorUpdated = false;
 
     return lastMovingSpeed;
